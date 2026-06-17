@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAM256 Metronome</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">sam256.com practice tool</p>
+        <h1>Metronome</h1>
+        <p class="subtitle">Minimal, accurate-enough browser metronome for guitar practice.</p>
+      </div>
+      <div class="status" id="status">Stopped</div>
+    </section>
+
+    <section class="panel tempo-panel">
+      <div class="bpm-display">
+        <button class="round-btn" id="minus5" aria-label="Decrease BPM by 5">−5</button>
+        <div>
+          <label for="bpm">BPM</label>
+          <input id="bpm" type="number" min="20" max="300" value="120" />
+        </div>
+        <button class="round-btn" id="plus5" aria-label="Increase BPM by 5">+5</button>
+      </div>
+
+      <input id="bpmSlider" type="range" min="20" max="300" value="120" />
+
+      <div class="quick-bpm">
+        <button data-bpm="60">60</button>
+        <button data-bpm="80">80</button>
+        <button data-bpm="100">100</button>
+        <button data-bpm="120">120</button>
+        <button data-bpm="140">140</button>
+        <button data-bpm="160">160</button>
+        <button data-bpm="180">180</button>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <h2>Time Signature</h2>
+        <div class="signature">
+          <input id="beatsPerBar" type="number" min="1" max="16" value="4" aria-label="Beats per bar" />
+          <span>/</span>
+          <select id="beatUnit" aria-label="Beat unit">
+            <option>2</option>
+            <option selected>4</option>
+            <option>8</option>
+            <option>16</option>
+          </select>
+        </div>
+        <div class="quick-sig">
+          <button data-sig="4/4">4/4</button>
+          <button data-sig="3/4">3/4</button>
+          <button data-sig="6/8">6/8</button>
+          <button data-sig="5/4">5/4</button>
+          <button data-sig="7/8">7/8</button>
+          <button data-sig="12/8">12/8</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Subdivision</h2>
+        <select id="subdivision">
+          <option value="1">Quarter notes</option>
+          <option value="2">Eighth notes</option>
+          <option value="3">Triplets</option>
+          <option value="4">Sixteenth notes</option>
+        </select>
+        <label class="toggle">
+          <input id="accentFirst" type="checkbox" checked />
+          <span>Accent beat 1</span>
+        </label>
+        <label class="toggle">
+          <input id="countIn" type="checkbox" />
+          <span>One-bar count-in</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="visualizer panel">
+      <div id="barText">Bar 1</div>
+      <div id="beatText">Beat 1</div>
+      <div class="dots" id="dots"></div>
+      <div class="subdots" id="subdots"></div>
+    </section>
+
+    <section class="controls">
+      <button id="startStop" class="primary">Start</button>
+      <button id="tapTempo" class="secondary">Tap Tempo</button>
+      <button id="mute" class="secondary">Mute</button>
+    </section>
+
+    <section class="practice panel">
+      <h2>Practice Mode</h2>
+      <p>Increase BPM automatically every few bars.</p>
+      <div class="practice-grid">
+        <label>Increase by
+          <input id="increaseBy" type="number" min="1" max="20" value="5" />
+          BPM
+        </label>
+        <label>Every
+          <input id="everyBars" type="number" min="1" max="64" value="8" />
+          bars
+        </label>
+        <label>Stop at
+          <input id="stopAt" type="number" min="20" max="300" value="180" />
+          BPM
+        </label>
+      </div>
+      <label class="toggle">
+        <input id="practiceMode" type="checkbox" />
+        <span>Enable progressive tempo</span>
+      </label>
+    </section>
+
+    <footer>
+      <p>Tip: start slow, play clean, then raise BPM. Built for guitar drills, alternate picking, scales, and odd-meter practice.</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
